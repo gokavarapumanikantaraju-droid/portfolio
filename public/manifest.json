@@ -1,0 +1,16 @@
+{
+  "name": "Gokavarapu S V S Manikanta Raju",
+  "short_name": "Manikanta Raju",
+  "description": "Electronics & Communication Engineer | Quantum Hardware | VLSI | AWS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#FF0055",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

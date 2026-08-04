@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokavarapu S V S Manikanta Raju | AI & Quantum Hardware Engineer</title>
+  <meta name="description" content="Futuristic Portfolio of Gokavarapu S V S Manikanta Raju — Electronics & Communication Engineer specializing in Quantum Computing, VLSI Design, AWS Cloud, IoT Embedded Systems. AQVH 2025 Runner Up." />
+
+  <!-- Google Fonts: Space Grotesk, Sora, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #050816;
+      --bg-mid: #0B1120;
+      --bg-card: #111827;
+      --cyan: #00E5FF;
+      --neon: #00FFD5;
+      --purple: #7C4DFF;
+      --magenta: #FF2E9A;
+      --gold: #FFD166;
+      --soft-white: #F8FAFC;
+      --border-cyan: rgba(0, 229, 255, 0.2);
+      --border-purple: rgba(124, 77, 255, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-dark);
+      color: var(--soft-white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      cursor: default;
+    }
+
+    ::selection { background: var(--cyan); color: #000; }
+
+    /* ── CUSTOM GLOW CURSOR ── */
+    #cursor-dot {
+      position: fixed; width: 8px; height: 8px; background: var(--cyan);
+      border-radius: 50%; pointer-events: none; z-index: 10000;
+      transform: translate(-50%, -50%); transition: transform 0.1s ease;
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    #cursor-follower {
+      position: fixed; width: 40px; height: 40px;
+      border: 1.5px solid rgba(0, 229, 255, 0.5); border-radius: 50%;
+      pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+    }
+
+    /* ── SCROLL PROGRESS BAR ── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta));
+      z-index: 99999; transition: width 0.08s linear;
+      box-shadow: 0 0 15px var(--cyan);
+    }
+
+    /* ── PRELOADER ── */
+    #preloader {
+      position: fixed; inset: 0; background: var(--bg-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999999; transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #preloader.hide { opacity: 0; pointer-events: none; transform: scale(1.05); }
+    
+    .quantum-core-loader {
+      position: relative; width: 100px; height: 100px;
+      display: flex; items-center; justify-content: center;
+    }
+    .core-ring-1 {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid var(--cyan); border-top-color: transparent;
+      animation: spin 2s linear infinite; box-shadow: 0 0 20px var(--cyan);
+    }
+    .core-ring-2 {
+      position: absolute; inset: 12px; border-radius: 50%;
+      border: 2px dashed var(--purple); border-bottom-color: transparent;
+      animation: spin 3s linear infinite reverse;
+    }
+    .core-text {
+      font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 800;
+      color: #fff; letter-spacing: 2px; text-shadow: 0 0 10px var(--cyan);
+    }
+    .loader-bar-container {
+      width: 220px; height: 3px; background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px; overflow: hidden; margin-top: 32px;
+    }
+    .loader-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--magenta));
+      width: 0%; transition: width 0.08s ease-out;
+    }
+    .loader-percentage {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--neon); margin-top: 12px;
+    }
+
+    /* ── BACKGROUND EFFECTS ── */
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    
+    .aurora-glow {
+      position: fixed; border-radius: 50%; pointer-events: none; filter: blur(140px); z-index: 0;
+      animation: auroraFloat 12s ease-in-out infinite alternate;
+    }
+    .aurora-1 { top: -10%; left: 15%; width: 600px; height: 600px; background: rgba(0, 229, 255, 0.12); }
+    .aurora-2 { top: 40%; right: -10%; width: 700px; height: 700px; background: rgba(124, 77, 255, 0.12); }
+    .aurora-3 { bottom: -10%; left: 25%; width: 650px; height: 650px; background: rgba(255, 46, 154, 0.1); }
+
+    .cyber-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.18;
+      background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* ── LAYOUT & TYPOGRAPHY ── */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 10; }
+    
+    h1, h2, h3, .font-space { font-family: 'Space Grotesk', sans-serif; }
+    .font-sora { font-family: 'Sora', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .text-gradient-cyan {
+      background: linear-gradient(135deg, #FFF 0%, var(--cyan) 50%, var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-magenta {
+      background: linear-gradient(135deg, var(--neon) 0%, var(--magenta) 70%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-cyan);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 229, 255, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 229, 255, 0.2);
+    }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(0, 229, 255, 0.08); border: 1px solid var(--border-cyan);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan);
+      margin-bottom: 16px; letter-spacing: 1px;
+    }
+    .section-tag.purple { color: var(--purple); border-color: var(--border-purple); background: rgba(124, 77, 255, 0.08); }
+    .section-tag.gold { color: var(--gold); border-color: rgba(255, 209, 102, 0.3); background: rgba(255, 209, 102, 0.08); }
+
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-title { font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; tracking-tight: -0.02em; color: #fff; }
+    .section-line {
+      width: 80px; height: 3px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      margin: 16px auto 0; box-shadow: 0 0 15px var(--cyan);
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 24px 0; transition: all 0.3s ease;
+    }
+    nav.scrolled {
+      padding: 14px 0; background: rgba(5, 8, 22, 0.85);
+      backdrop-filter: blur(24px); border-b: 1px solid var(--border-cyan);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+    .nav-flex { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+    }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      padding: 1.5px; box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+    .logo-box-inner {
+      width: 100%; height: 100%; background: #0B1120; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 800; color: var(--cyan);
+    }
+    .logo-name { font-size: 14px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .logo-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--cyan); letter-spacing: 1px; }
+
+    .nav-links-wrap {
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(17, 24, 39, 0.6); border: 1px solid var(--border-cyan);
+      border-radius: 999px; padding: 6px; backdrop-filter: blur(16px);
+    }
+    .nav-link-btn {
+      padding: 7px 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      color: #94A3B8; text-decoration: none; transition: all 0.25s ease;
+    }
+    .nav-link-btn:hover { color: #fff; background: rgba(0, 229, 255, 0.1); }
+    .nav-link-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff; box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+    }
+    .nav-cta-btn {
+      padding: 10px 24px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #fff;
+      text-decoration: none; box-shadow: 0 4px 20px rgba(0, 229, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+    .nav-cta-btn:hover { box-shadow: 0 8px 30px rgba(0, 229, 255, 0.6); transform: translateY(-2px); }
+
+    /* ── HERO SECTION ── */
+    #hero {
+      min-height: 100vh; padding: 140px 0 90px;
+      display: flex; align-items: center; position: relative;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+    }
+    
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(0, 229, 255, 0.08); border: 1px solid var(--border-cyan);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan);
+      margin-bottom: 24px;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan); animation: pulseGlow 1.5s infinite;
+    }
+    .hero-title {
+      font-size: clamp(36px, 5.5vw, 64px); font-weight: 900; line-height: 1.08;
+      color: #fff; margin-bottom: 16px; letter-spacing: -0.03em;
+    }
+    .hero-subtitle {
+      font-size: 20px; font-weight: 600; color: var(--cyan); margin-bottom: 20px;
+      font-family: 'Sora', sans-serif;
+    }
+    .hero-desc {
+      font-size: 15px; line-height: 1.8; color: #94A3B8; margin-bottom: 36px; max-width: 580px;
+    }
+    .hero-desc strong { color: #F8FAFC; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+    .btn-gradient {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 32px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.3); transition: all 0.3s ease;
+    }
+    .btn-gradient:hover { box-shadow: 0 15px 40px rgba(0, 229, 255, 0.5); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 32px; border-radius: 16px;
+      background: rgba(17, 24, 39, 0.7); border: 1px solid var(--border-cyan);
+      color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: all 0.3s ease; backdrop-filter: blur(16px);
+    }
+    .btn-outline:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.1); transform: translateY(-2px); }
+
+    /* ── AI ROBOT & HERO PROFILE GRAPHICS ── */
+    .hero-visual-container {
+      position: relative; display: flex; flex-direction: column; items-center; justify-content: center;
+    }
+
+    /* AI Robot Image Frame */
+    .robot-card {
+      position: relative; width: 100%; max-width: 440px; margin: 0 auto;
+      border-radius: 32px; padding: 20px;
+      background: rgba(11, 17, 32, 0.85); border: 1px solid var(--border-cyan);
+      backdrop-filter: blur(24px); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 229, 255, 0.15);
+    }
+
+    /* Rotating Energy Rings behind profile */
+    .energy-ring {
+      position: absolute; inset: -15px; border-radius: 40px; pointer-events: none;
+      border: 1.5px dashed rgba(0, 229, 255, 0.4); animation: spin 16s linear infinite;
+    }
+    .energy-ring-2 {
+      position: absolute; inset: -30px; border-radius: 45px; pointer-events: none;
+      border: 1.5px solid rgba(124, 77, 255, 0.3); animation: spin 24s linear infinite reverse;
+    }
+
+    .photo-switcher-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(17, 24, 39, 0.8); border: 1px solid var(--border-cyan);
+      border-radius: 16px; padding: 8px 14px; margin-bottom: 14px;
+    }
+    .switcher-btn {
+      padding: 5px 14px; border-radius: 10px; font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; font-weight: 700; border: none; cursor: pointer; color: #94A3B8;
+      background: transparent; transition: all 0.2s ease;
+    }
+    .switcher-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 229, 255, 0.3);
+    }
+
+    .main-photo-frame {
+      position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 24px;
+      overflow: hidden; border: 1px solid rgba(0, 229, 255, 0.3); background: #000;
+    }
+    .main-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      transition: opacity 0.4s ease, transform 0.6s ease;
+    }
+    .main-photo-frame:hover img { transform: scale(1.04); }
+
+    /* AI Companion Robot Overlay Badge */
+    .robot-badge {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(5, 8, 22, 0.9); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-cyan); border-radius: 16px; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Floating Holographic HUD panels */
+    .hud-panel {
+      position: absolute; padding: 8px 14px; border-radius: 14px;
+      background: rgba(11, 17, 32, 0.9); border: 1px solid var(--border-cyan);
+      backdrop-filter: blur(12px); font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--cyan); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+    .hud-top-left { top: -20px; left: -25px; animation-delay: 0s; }
+    .hud-bottom-right { bottom: -20px; right: -25px; animation-delay: 2s; color: var(--neon); border-color: rgba(0, 255, 213, 0.3); }
+
+    /* ── RESEARCH & QUANTUM BLOCH SPHERE ── */
+    .quantum-spotlight {
+      position: relative; border-radius: 32px; overflow: hidden;
+      background: rgba(11, 17, 32, 0.85); border: 1px solid var(--border-cyan);
+      padding: 48px; backdrop-filter: blur(20px);
+    }
+    .quantum-grid { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: center; }
+
+    .atom-container {
+      position: relative; width: 260px; height: 260px; margin: 0 auto;
+      display: flex; items-center; justify-content: center;
+    }
+    .atom-nucleus {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle, var(--cyan), var(--purple));
+      box-shadow: 0 0 30px var(--cyan); animation: pulseGlow 2s infinite;
+    }
+    .atom-orbit {
+      position: absolute; border-radius: 50%; border: 1.5px solid rgba(0, 229, 255, 0.4);
+    }
+    .orbit-1 { width: 200px; height: 70px; transform: rotate(0deg); animation: spin 8s linear infinite; }
+    .orbit-2 { width: 200px; height: 70px; transform: rotate(60deg); animation: spin 10s linear infinite; }
+    .orbit-3 { width: 200px; height: 70px; transform: rotate(120deg); animation: spin 12s linear infinite; }
+
+    /* ── HEXAGONAL SKILLS MATRIX ── */
+    .skill-tabs-flex { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; }
+    .skill-tab-btn {
+      padding: 10px 24px; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 600; border: 1px solid var(--border-cyan);
+      background: rgba(17, 24, 39, 0.6); color: #94A3B8; cursor: pointer; transition: all 0.3s;
+    }
+    .skill-tab-btn:hover { color: #fff; background: rgba(0, 229, 255, 0.1); }
+    .skill-tab-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #fff;
+      border-color: transparent; box-shadow: 0 4px 20px rgba(0, 229, 255, 0.35);
+    }
+
+    .hex-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+    }
+    .hex-card {
+      position: relative; background: rgba(17, 24, 39, 0.7); border: 1px solid var(--border-cyan);
+      border-radius: 20px; padding: 24px; transition: all 0.35s ease;
+      backdrop-filter: blur(16px);
+    }
+    .hex-card:hover {
+      border-color: var(--cyan); transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 229, 255, 0.2);
+    }
+
+    /* ── PROJECTS 3D TILT CARDS ── */
+    .projects-3d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 28px; }
+    .project-card-3d {
+      background: rgba(17, 24, 39, 0.75); border: 1px solid var(--border-cyan);
+      border-radius: 28px; overflow: hidden; transition: all 0.4s ease;
+    }
+    .project-card-3d:hover {
+      transform: translateY(-6px) rotateX(2deg); border-color: var(--cyan);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 229, 255, 0.25);
+    }
+    .project-img-box { position: relative; height: 200px; overflow: hidden; background: #000; }
+    .project-img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: transform 0.5s ease; }
+    .project-card-3d:hover .project-img-box img { transform: scale(1.08); opacity: 0.95; }
+
+    /* ── HOLOGRAPHIC ACHIEVEMENTS & CAROUSEL ── */
+    .holo-award-banner {
+      position: relative; border-radius: 32px; overflow: hidden; padding: 48px;
+      background: radial-gradient(circle at top left, rgba(255, 209, 102, 0.15), rgba(11, 17, 32, 0.9));
+      border: 1px solid rgba(255, 209, 102, 0.4); margin-bottom: 40px;
+    }
+
+    /* ── FLOATING AI ASSISTANT ORB ── */
+    #ai-orb-container {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9990;
+      display: flex; items-center; gap: 12px;
+    }
+    .ai-speech-bubble {
+      background: rgba(11, 17, 32, 0.95); border: 1px solid var(--border-cyan);
+      border-radius: 16px; padding: 10px 16px; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: var(--cyan); backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); display: none;
+    }
+    .ai-orb-btn {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--cyan), var(--purple));
+      border: 2px solid #fff; cursor: pointer; box-shadow: 0 0 25px var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease; animation: pulseGlow 2.5s infinite;
+    }
+    .ai-orb-btn:hover { transform: scale(1.1); }
+
+    /* ── ANIMATION KEYFRAMES ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 15px var(--cyan)); } 50% { opacity: 0.6; filter: drop-shadow(0 0 5px var(--cyan)); } }
+    @keyframes auroraFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.08); } 100% { transform: translate(0, 0) scale(1); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .quantum-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-follower"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="quantum-core-loader">
+    <div class="core-ring-1"></div>
+    <div class="core-ring-2"></div>
+    <div class="core-text">AQVH</div>
+  </div>
+  <div class="loader-bar-container"><div class="loader-bar-fill" id="loader-fill"></div></div>
+  <div class="loader-percentage" id="loader-pct">SYSTEM INITIALIZATION 0%</div>
+</div>
+
+<!-- BACKGROUND AURORA & CANVAS -->
+<div class="aurora-glow aurora-1"></div>
+<div class="aurora-glow aurora-2"></div>
+<div class="aurora-glow aurora-3"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="cyber-grid"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="container nav-flex">
+    <a href="#hero" class="nav-logo">
+      <div class="logo-box"><div class="logo-box-inner">MR</div></div>
+      <div>
+        <div class="logo-name">MANIKANTA RAJU</div>
+        <div class="logo-title">ECE • QUANTUM HARDWARE</div>
+      </div>
+    </a>
+
+    <div class="nav-links-wrap">
+      <a href="#about" class="nav-link-btn active">About</a>
+      <a href="#research" class="nav-link-btn">Research</a>
+      <a href="#projects" class="nav-link-btn">Projects</a>
+      <a href="#experience" class="nav-link-btn">Experience</a>
+      <a href="#skills" class="nav-link-btn">Skills</a>
+      <a href="#achievements" class="nav-link-btn">Awards</a>
+      <a href="#contact" class="nav-link-btn">Contact</a>
+    </div>
+
+    <a href="#contact" class="nav-cta-btn">Get In Touch</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION WITH AI ROBOT COMPANION -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      
+      <!-- Left Content -->
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          AQVH 2025 SEMIFINAL RUNNER-UP • QUANTUM CHALLENGERS
+        </div>
+
+        <h1 class="hero-title">
+          GOKAVARAPU<br>
+          <span class="text-gradient-cyan">S V S MANIKANTA RAJU</span>
+        </h1>
+
+        <div class="hero-subtitle">
+          <span id="typing-text">Electronics & Communication Engineer</span>
+        </div>
+
+        <p class="hero-desc">
+          Specializing in <strong>Quantum Circuit Simulation</strong>, <strong>VLSI Systems</strong>, and <strong>IoT Embedded Hardware</strong>. Recognized 2nd Place Runner-Up in AQVH 2025 for engineering a multi-qubit Quantum State Visualizer with 3D Bloch sphere vector projections.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-gradient">Explore Projects →</a>
+          <a href="#contact" class="btn-outline">✉ Contact Me</a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:24px;border-top:1px solid var(--border-cyan)">
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;color:#fff">2<sup style="font-size:14px;color:var(--cyan)">nd</sup></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94A3B8">AQVH 2025 Semifinals</div>
+          </div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;color:#fff">76.57%</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94A3B8">Diploma ECE Score</div>
+          </div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;color:#fff">2×</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94A3B8">Industry QA Internships</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile & AI Companion Robot Container -->
+      <div class="hero-visual-container">
+        
+        <!-- Floating HUD Panels -->
+        <div class="hud-panel hud-top-left">⚡ QUANTUM CORE ACTIVE</div>
+        <div class="hud-panel hud-bottom-right">🌐 TELEMETRY: 100% ONLINE</div>
+
+        <div class="robot-card">
+          <div class="energy-ring"></div>
+          <div class="energy-ring-2"></div>
+
+          <!-- Photo View Switcher -->
+          <div class="photo-switcher-bar">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94A3B8">✦ PROFILE VIEW MODE</span>
+            <div style="display:flex;gap:4px">
+              <button class="switcher-btn active" id="btn-cyber" onclick="setPhoto('styled')">UI CYBERNETIC</button>
+              <button class="switcher-btn" id="btn-orig" onclick="setPhoto('original')">ORIGINAL</button>
+            </div>
+          </div>
+
+          <!-- Main Profile Photo Frame -->
+          <div class="main-photo-frame">
+            <img id="hero-img"
+              src="C:/Users/SvS manikanta Raju/.gemini/antigravity/brain/84114407-acb6-45e7-94ab-7ccf45714467/profile_ui_styled_1785820950921.jpg"
+              data-styled="C:/Users/SvS manikanta Raju/.gemini/antigravity/brain/84114407-acb6-45e7-94ab-7ccf45714467/profile_ui_styled_1785820950921.jpg"
+              data-original="C:/Users/SvS manikanta Raju/.gemini/antigravity/brain/84114407-acb6-45e7-94ab-7ccf45714467/.user_uploaded/media__1785820533916.jpg"
+              alt="Gokavarapu S V S Manikanta Raju">
+            
+            <div class="robot-badge">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)"></span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#fff">AI ROBOT COMPANION ONLINE</span>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cyan)">B.Tech ECE</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" style="padding:100px 0">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">👤 BIOGRAPHY & BACKGROUND</div>
+      <h2 class="section-title">ENGINEERING THE <span class="text-gradient-cyan">FUTURE OF HARDWARE & QUANTUM</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:start">
+      
+      <div class="glass-card" style="padding:36px">
+        <h3 style="font-size:22px;font-weight:700;color:#fff;margin-bottom:16px">About Gokavarapu Manikanta Raju</h3>
+        <p style="font-size:14px;line-height:1.8;color:#94A3B8;margin-bottom:16px">
+          I am an <strong>Electronics and Communication Engineer</strong> currently pursuing my Bachelor of Technology at B V C College of Engineering, built upon a strong foundational Diploma in ECE from V S M College of Engineering (76.57%).
+        </p>
+        <p style="font-size:14px;line-height:1.8;color:#94A3B8;margin-bottom:16px">
+          My engineering focus bridges physical hardware systems and advanced computational software. In 2025, I competed in <strong>AQVH 2025</strong> as part of <strong style="color:var(--cyan);font-family:'JetBrains Mono',monospace">QUANTUM CHALLENGERS</strong>, developing a multi-qubit <strong>Quantum State Visualizer</strong> that secured <strong style="color:var(--neon)">2nd Place (Runners)</strong> in the national semifinals and advanced to the Finals.
+        </p>
+        <p style="font-size:14px;line-height:1.8;color:#94A3B8;margin-bottom:24px">
+          My hands-on industry experience spans solar photovoltaic cell manufacturing at <strong>Premier Energies</strong> and acoustic hardware quality assurance at <strong>Avishkaran Pvt Ltd (MIVI)</strong>. Furthermore, I hold certifications in VLSI Design and Full Stack engineering from JNTUK Vizianagaram.
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:24px;border-top:1px solid var(--border-cyan)">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">⚡ Quantum Simulation</div>
+            <div style="font-size:11px;color:#64748B">Bloch sphere 3D state vector analysis</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🔩 VLSI & Microelectronics</div>
+            <div style="font-size:11px;color:#64748B">Digital logic synthesis & microcontrollers</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🏭 Industrial QA</div>
+            <div style="font-size:11px;color:#64748B">Solar PV wafer production & earbuds QA</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">☁ AWS Cloud & Full Stack</div>
+            <div style="font-size:11px;color:#64748B">Cloud fundamentals & web application architecture</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div class="glass-card" style="padding:28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#64748B;margin-bottom:16px">⚙ PROFILE SPECIFICATIONS</div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-cyan);font-size:12px">
+            <span style="color:#64748B;font-family:'JetBrains Mono',monospace">Full Name</span>
+            <span style="color:#fff;font-weight:700">Gokavarapu S V S Manikanta Raju</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-cyan);font-size:12px">
+            <span style="color:#64748B;font-family:'JetBrains Mono',monospace">Location</span>
+            <span style="color:#fff;font-weight:700">Andhra Pradesh, India</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-cyan);font-size:12px">
+            <span style="color:#64748B;font-family:'JetBrains Mono',monospace">Degree</span>
+            <span style="color:var(--neon);font-weight:700">B.Tech ECE (Pursuing)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:12px">
+            <span style="color:#64748B;font-family:'JetBrains Mono',monospace">Diploma</span>
+            <span style="color:#fff;font-weight:700">76.57% (VSM College)</span>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:28px;border-color:rgba(255,46,154,0.3);background:rgba(255,46,154,0.05)">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+            <span style="font-size:28px">🚀</span>
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">Entrepreneurial Venture</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--magenta)">HEALTH & NUTRITION STARTUP</div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:#94A3B8;line-height:1.6">Founded and managed a health-focused enterprise offering fresh juices and nutritious meal boxes, overseeing product formulation, operations, and growth campaigns.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUANTUM RESEARCH SECTION -->
+<section id="research" style="padding:100px 0;background:rgba(11,17,32,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag purple">🔬 QUANTUM RESEARCH & ACHIEVEMENTS</div>
+      <h2 class="section-title">NATIONAL-LEVEL <span class="text-gradient-magenta">QUANTUM INNOVATION</span></h2>
+      <div class="section-line" style="background:linear-gradient(90deg,var(--purple),var(--magenta))"></div>
+    </div>
+
+    <div class="quantum-spotlight">
+      <div class="quantum-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+            <span style="font-size:40px">⚛️</span>
+            <div>
+              <h3 style="font-size:24px;font-weight:800;color:#fff">Quantum State Visualizer</h3>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan)">AQVH 2025 Semifinal 2nd Place (RUNNERS) & Finalist</div>
+            </div>
+          </div>
+
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#64748B;margin-bottom:6px">PROBLEM SOLVED</div>
+          <p style="font-size:13px;color:#94A3B8;line-height:1.7;padding-left:14px;border-left:2px solid var(--cyan);margin-bottom:18px">
+            Understanding complex multi-qubit quantum state transformations and partial trace operations is mathematically abstract and difficult to visualize intuitively.
+          </p>
+
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#64748B;margin-bottom:6px">SOLUTION ENGINEERED</div>
+          <p style="font-size:13px;color:#94A3B8;line-height:1.7;padding-left:14px;border-left:2px solid var(--purple);margin-bottom:20px">
+            Engineered a high-performance quantum simulation pipeline that computes state vectors, partial traces, and renders dynamic 3D Bloch sphere projections for multi-qubit systems.
+          </p>
+
+          <div style="display:flex;flex-wrap:gap;gap:8px">
+            <span style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(0,229,255,0.1);border:1px solid var(--border-cyan);color:var(--cyan)">Python</span>
+            <span style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(0,229,255,0.1);border:1px solid var(--border-cyan);color:var(--cyan)">Quantum Computing</span>
+            <span style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(0,229,255,0.1);border:1px solid var(--border-cyan);color:var(--cyan)">Bloch Sphere</span>
+          </div>
+        </div>
+
+        <!-- Rotating Quantum Atom Graphic -->
+        <div class="atom-container">
+          <div class="atom-nucleus"></div>
+          <div class="atom-orbit orbit-1"></div>
+          <div class="atom-orbit orbit-2"></div>
+          <div class="atom-orbit orbit-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" style="padding:100px 0">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">💻 ENGINEERING PROJECTS</div>
+      <h2 class="section-title">HARDWARE TO <span class="text-gradient-cyan">QUANTUM SOFTWARE</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-3d-grid">
+      <!-- Project 1: Quantum Visualizer -->
+      <div class="project-card-3d">
+        <div class="project-img-box">
+          <img src="C:/Users/SvS manikanta Raju/.gemini/antigravity/brain/84114407-acb6-45e7-94ab-7ccf45714467/quantum_visualizer_preview_1785820968266.jpg" alt="Quantum State Visualizer">
+        </div>
+        <div style="padding:28px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cyan);background:rgba(0,229,255,0.1);padding:3px 10px;border-radius:999px;border:1px solid var(--border-cyan)">Quantum Computing & Research</span>
+          <h3 style="font-size:18px;font-weight:700;color:#fff;margin:12px 0 8px">Quantum State Visualizer</h3>
+          <p style="font-size:13px;color:#94A3B8;line-height:1.6">Interactive Quantum State Visualizer to simulate and render multi-qubit quantum circuits using 3D Bloch sphere representations.</p>
+        </div>
+      </div>
+
+      <!-- Project 2: Smart Blind Stick -->
+      <div class="project-card-3d">
+        <div class="project-img-box">
+          <img src="C:/Users/SvS manikanta Raju/.gemini/antigravity/brain/84114407-acb6-45e7-94ab-7ccf45714467/smart_stick_preview_1785820986704.jpg" alt="Smart Blind Stick IoT">
+        </div>
+        <div style="padding:28px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--magenta);background:rgba(255,46,154,0.1);padding:3px 10px;border-radius:999px;border:1px solid rgba(255,46,154,0.3)">Embedded IoT & Assistive Hardware</span>
+          <h3 style="font-size:18px;font-weight:700;color:#fff;margin:12px 0 8px">Smart Blind Stick Using IoT</h3>
+          <p style="font-size:13px;color:#94A3B8;line-height:1.6">Intelligent assistive walking stick integrating Arduino, ultrasonic sonar, IR sensors, and NAND logic gates for real-time obstacle navigation.</p>
+        </div>
+      </div>
+
+      <!-- Project 3: Digital Dice -->
+      <div class="project-card-3d">
+        <div class="project-img-box">
+          <img src="C:/Users/SvS manikanta Raju/.gemini/antigravity/brain/84114407-acb6-45e7-94ab-7ccf45714467/solar_qa_preview_1785821004692.jpg" alt="Digital Dice Electronic System">
+        </div>
+        <div style="padding:28px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#94A3B8;background:rgba(255,255,255,0.06);padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.15)">Digital Electronics & Embedded Logic</span>
+          <h3 style="font-size:18px;font-weight:700;color:#fff;margin:12px 0 8px">Programmable Digital Dice System</h3>
+          <p style="font-size:13px;color:#94A3B8;line-height:1.6">Functional digital dice system for games using a pushbutton interface, programmable LED arrays, and electronic logic circuitry.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE SECTION -->
+<section id="experience" style="padding:100px 0;background:rgba(11,17,32,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag purple">💼 INDUSTRY EXPERIENCE</div>
+      <h2 class="section-title">REAL INDUSTRY <span class="text-gradient-cyan">ENGINEERING EXPOSURE</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="max-w:800px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+      
+      <div class="glass-card" style="padding:32px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+          <div>
+            <h3 style="font-size:18px;font-weight:700;color:#fff">Avishkaran Pvt Ltd (MIVI)</h3>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan)">Quality Assurance Intern</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#64748B">Mar 2024 – May 2024</span>
+        </div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.7">Worked in MIVI Earbuds Quality Department inspecting raw materials, in-process acoustic parts, and finished consumer hardware.</p>
+      </div>
+
+      <div class="glass-card" style="padding:32px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+          <div>
+            <h3 style="font-size:18px;font-weight:700;color:#fff">Premier Energies</h3>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--magenta)">Manufacturing & Quality Intern</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#64748B">Dec 2023 – Mar 2024</span>
+        </div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.7">Handled multi-stage production processes in industrial solar cell and panel manufacturing, conducting rigorous quality checks and machine operation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills" style="padding:100px 0">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🧩 TECHNICAL SKILL MATRIX</div>
+      <h2 class="section-title">TOOLS, LANGUAGES & <span class="text-gradient-cyan">DISCIPLINES</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skill-tabs-flex">
+      <button class="skill-tab-btn active" onclick="filterSkills('languages', this)">💻 Programming Languages</button>
+      <button class="skill-tab-btn" onclick="filterSkills('core', this)">🔩 Core Engineering</button>
+      <button class="skill-tab-btn" onclick="filterSkills('cloud', this)">☁ Cloud, Web & Software</button>
+      <button class="skill-tab-btn" onclick="filterSkills('soft', this)">🤝 Soft Skills</button>
+    </div>
+
+    <div class="hex-grid" id="skills-matrix">
+      <!-- Dynamically filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS SECTION -->
+<section id="achievements" style="padding:100px 0;background:rgba(11,17,32,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag gold">🏆 ACHIEVEMENTS & CERTIFICATIONS</div>
+      <h2 class="section-title">VERIFIED <span class="text-gradient-magenta">MILESTONES & AWARDS</span></h2>
+      <div class="section-line" style="background:linear-gradient(90deg,var(--gold),var(--magenta))"></div>
+    </div>
+
+    <div class="holo-award-banner">
+      <h3 style="font-size:26px;font-weight:900;color:#fff;margin-bottom:8px">AQVH 2025 · SEMIFINAL 2nd PLACE (RUNNERS)</h3>
+      <p style="font-size:14px;color:#94A3B8;line-height:1.7">Competed as part of <strong style="color:var(--gold);font-family:'JetBrains Mono',monospace">QUANTUM CHALLENGERS</strong> in the national AQVH 2025 Quantum Hardware Hackathon — secured 2nd Place in Semifinals and advanced to the Finals with the Quantum State Visualizer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" style="padding:100px 0">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">✉ GET IN TOUCH</div>
+      <h2 class="section-title">LET'S BUILD <span class="text-gradient-cyan">SOMETHING GREAT</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="max-w:600px;margin:0 auto" class="glass-card">
+      <div style="padding:36px">
+        <h3 style="font-size:20px;font-weight:700;color:#fff;margin-bottom:20px">Send a Direct Message</h3>
+        <form id="contact-form-futuristic" onsubmit="event.preventDefault(); alert('Thank you! Message queued for Gokavarapu Manikanta Raju.');">
+          <input type="text" placeholder="Your Name" required style="width:100%;padding:14px;background:rgba(255,255,255,0.05);border:1px solid var(--border-cyan);border-radius:12px;color:#fff;margin-bottom:14px;outline:none">
+          <input type="email" placeholder="Your Email" required style="width:100%;padding:14px;background:rgba(255,255,255,0.05);border:1px solid var(--border-cyan);border-radius:12px;color:#fff;margin-bottom:14px;outline:none">
+          <textarea placeholder="Your Message" required style="width:100%;height:120px;padding:14px;background:rgba(255,255,255,0.05);border:1px solid var(--border-cyan);border-radius:12px;color:#fff;margin-bottom:16px;outline:none;resize:none"></textarea>
+          <button type="submit" class="btn-gradient" style="width:100%;justify-content:center;border:none;cursor:pointer">✈ Send Transmission</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING AI ASSISTANT ORB -->
+<div id="ai-orb-container">
+  <div class="ai-speech-bubble" id="ai-bubble">Greetings! I am Manikanta's AI Assistant Orb. How can I help you explore his portfolio?</div>
+  <button class="ai-orb-btn" onclick="toggleAiBubble()" aria-label="AI Assistant Orb">🤖</button>
+</div>
+
+<script>
+// ── CUSTOM CURSOR SPOTLIGHT & TRAIL ─────────────────────────────────────────
+const cursorDot = document.getElementById('cursor-dot');
+const cursorFollower = document.getElementById('cursor-follower');
+
+window.addEventListener('mousemove', (e) => {
+  cursorDot.style.left = e.clientX + 'px';
+  cursorDot.style.top = e.clientY + 'px';
+  
+  cursorFollower.animate({
+    left: e.clientX + 'px',
+    top: e.clientY + 'px'
+  }, { duration: 500, fill: 'forwards' });
+});
+
+// ── PRELOADER ──────────────────────────────────────────────────────────────
+(function() {
+  const fill = document.getElementById('loader-fill');
+  const pct = document.getElementById('loader-pct');
+  const preloader = document.getElementById('preloader');
+  let p = 0;
+  const iv = setInterval(() => {
+    p = Math.min(p + Math.floor(Math.random() * 14) + 6, 100);
+    fill.style.width = p + '%';
+    pct.textContent = `SYSTEM INITIALIZATION ${p}%`;
+    if (p >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        preloader.classList.add('hide');
+        setTimeout(() => preloader.style.display = 'none', 800);
+      }, 300);
+    }
+  }, 40);
+})();
+
+// ── SCROLL PROGRESS BAR ───────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('scroll-progress').style.width = (window.scrollY / h * 100) + '%';
+});
+
+// ── PHOTO SWITCHER ────────────────────────────────────────────────────────
+function setPhoto(mode) {
+  const img = document.getElementById('hero-img');
+  const bCyber = document.getElementById('btn-cyber');
+  const bOrig = document.getElementById('btn-orig');
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = mode === 'styled' ? img.dataset.styled : img.dataset.original;
+    img.style.opacity = '1';
+  }, 200);
+  if (mode === 'styled') { bCyber.classList.add('active'); bOrig.classList.remove('active'); }
+  else { bOrig.classList.add('active'); bCyber.classList.remove('active'); }
+}
+
+// ── SKILLS MATRIX FILTER ───────────────────────────────────────────────────
+const SKILLS_DATA = {
+  languages: [
+    { name: 'C', desc: 'Low-level system programming, hardware register control, microcontroller logic' },
+    { name: 'Python', desc: 'Quantum circuit simulation, partial trace computation, automation & data analysis' },
+    { name: 'Java', desc: 'Object-oriented software development & application architecture' }
+  ],
+  core: [
+    { name: 'VLSI Design', desc: 'Digital circuit synthesis, logic gates, FPGA prototyping (JNTUK Certified)' },
+    { name: 'Embedded Systems', desc: 'Microcontroller programming, sensor integration, Arduino, NAND logic gates' },
+    { name: 'Quantum Computing', desc: 'Multi-qubit simulation, Bloch sphere state representation, matrix math' }
+  ],
+  cloud: [
+    { name: 'AWS Cloud', desc: 'Cloud computing fundamentals, scalable architecture, cloud deployment' },
+    { name: 'UI/UX Design', desc: 'Modern human-centered design, interactive visualizers, modern UI layout' },
+    { name: 'Full Stack', desc: 'End-to-end web system architecture & responsive application design (JNTUK Certified)' }
+  ],
+  soft: [
+    { name: 'Active Listening', desc: 'Effective communication and active collaboration in multi-disciplinary teams' },
+    { name: 'Team Work', desc: 'Proven track record with QUANTUM CHALLENGERS in AQVH 2025 semifinals 2nd place' },
+    { name: 'Self-Learning', desc: 'Proactive mastery of emerging tech stacks in quantum algorithms & VLSI' }
+  ]
+};
+
+function filterSkills(key, btn) {
+  document.querySelectorAll('.skill-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const matrix = document.getElementById('skills-matrix');
+  matrix.innerHTML = SKILLS_DATA[key].map(s => `
+    <div class="hex-card">
+      <h4 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px">${s.name}</h4>
+      <p style="font-size:12px;color:#94A3B8;line-height:1.6">${s.desc}</p>
+    </div>
+  `).join('');
+}
+filterSkills('languages', document.querySelector('.skill-tab-btn'));
+
+// ── GALAXY CANVAS ANIMATION ───────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const stars = [];
+  for (let i = 0; i < 70; i++) {
+    stars.push({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.5 + 0.5,
+      color: Math.random() > 0.5 ? 'rgba(0, 229, 255, 0.6)' : 'rgba(124, 77, 255, 0.6)',
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, w, h);
+    for (let s of stars) {
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < 0 || s.x > w) s.vx *= -1;
+      if (s.y < 0 || s.y > h) s.vy *= -1;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color; ctx.fill();
+    }
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+
+// ── AI ORB INTERACTION ─────────────────────────────────────────────────────
+function toggleAiBubble() {
+  const bubble = document.getElementById('ai-bubble');
+  bubble.style.display = bubble.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
