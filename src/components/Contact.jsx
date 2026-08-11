@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Linkedin, Phone, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, MapPin, Linkedin, Phone, Send, CheckCircle2, AlertCircle, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Contact() {
   const { personalInfo } = PORTFOLIO_DATA;
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [toast, setToast] = useState(null); // null | { type: 'success' | 'error', message: string }
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -20,7 +21,7 @@ export default function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: 'YOUR_WEB3FORMS_ACCESS_KEY', // Replace with real key
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY',
           ...formData,
           subject: formData.subject || `Portfolio Contact from ${formData.name}`,
         }),
@@ -29,11 +30,17 @@ export default function Contact() {
       if (data.success) {
         setStatus('success');
         setFormData({ name: '', email: '', subject: '', message: '' });
+        setToast({ type: 'success', message: "Message sent successfully! I'll reply as soon as possible." });
+        setTimeout(() => setToast(null), 6000);
       } else {
         setStatus('error');
+        setToast({ type: 'error', message: 'Something went wrong. Please try emailing me directly.' });
+        setTimeout(() => setToast(null), 6000);
       }
     } catch {
       setStatus('error');
+      setToast({ type: 'error', message: 'Something went wrong. Please try emailing me directly.' });
+      setTimeout(() => setToast(null), 6000);
     }
   };
 
@@ -216,24 +223,41 @@ export default function Contact() {
                 )}
               </button>
 
-              {/* Status Messages */}
-              {status === 'success' && (
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 text-sm">
-                  <CheckCircle2 className="w-5 h-5" />
-                  Message sent successfully! I'll reply as soon as possible.
-                </div>
-              )}
-              {status === 'error' && (
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-crimson/10 border border-crimson/30 text-crimson text-sm">
-                  <AlertCircle className="w-5 h-5" />
-                  Something went wrong. Please try emailing me directly.
-                </div>
-              )}
             </form>
           </motion.div>
 
         </div>
       </div>
+
+      {/* Floating Toast Notification */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.9 }}
+            className="fixed bottom-6 left-6 z-50 flex items-center gap-3 px-5 py-4 rounded-2xl border backdrop-blur-xl shadow-2xl max-w-sm"
+            style={{
+              backgroundColor: toast.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 46, 154, 0.15)',
+              borderColor: toast.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(255, 46, 154, 0.3)',
+            }}
+          >
+            {toast.type === 'success' ? (
+              <CheckCircle2 className="w-5.5 h-5.5 text-emerald-400 flex-shrink-0" />
+            ) : (
+              <AlertCircle className="w-5.5 h-5.5 text-accent-pink flex-shrink-0" />
+            )}
+            <div className="text-sm font-medium text-white">{toast.message}</div>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              className="ml-2 text-gray-400 hover:text-white transition-colors flex-shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

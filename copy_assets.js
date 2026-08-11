@@ -1,4 +1,4 @@
-import fs from 'fs';
+🌐 My personal portfolio showcasing my projects, skills, certifications, hackathons, and experience in Quantum Computing, AI, IoT, and Web Development.import fs from 'fs';
 import path from 'path';
 
 const srcDir = 'C:\\Users\\SvS manikanta Raju\\.gemini\\antigravity\\brain\\84114407-acb6-45e7-94ab-7ccf45714467';

@@ -4,15 +4,26 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        dark: {
-          bg: '#050505',
-          card: '#0D0D11',
-          border: 'rgba(255, 255, 255, 0.08)',
-          hover: 'rgba(255, 255, 255, 0.12)',
-        },
+        // Background palette — futuristic dark
+        'dark-bg': '#030712',
+        'dark-card': '#0B1120',
+        'dark-border': '#111827',
+
+        // Primary
+        'primary-cyan': '#00E5FF',
+        'primary-purple': '#7C4FFD',
+        'primary-blue': '#3B82F6',
+
+        // Accent
+        'accent-teal': '#00FFD5',
+        'accent-pink': '#FF2E9A',
+        'accent-yellow': '#FFD166',
+
+        // Legacy — kept for backward-compat in any leftover classes
         crimson: {
           DEFAULT: '#FF0055',
           glow: 'rgba(255, 0, 85, 0.4)',
@@ -27,33 +38,128 @@ export default {
           cyan: '#00F0FF',
           purple: '#7000FF',
           gold: '#FFD700',
-        }
+        },
+        // Light-mode palette
+        'light-bg': '#F8FAFC',
+        'light-card': '#F1F5F9',
+        'light-border': '#E2E8F0',
       },
+
       fontFamily: {
         sans: ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        mono: ['"JetBrains Mono"', 'Fira Code', 'monospace'],
+        grotesk: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+        sora: ['Sora', 'Inter', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
       },
+
       animation: {
+        // Existing
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'float': 'float 6s ease-in-out infinite',
         'glow-pulse': 'glowPulse 3s ease-in-out infinite alternate',
         'spin-slow': 'spin 12s linear infinite',
+
+        // New
+        'aurora': 'aurora 60s ease-in-out infinite',
+        'gradient-x': 'gradient-x 8s ease-in-out infinite',
+        'gradient-y': 'gradient-y 8s ease-in-out infinite',
+        'gradient-xy': 'gradient-xy 8s ease-in-out infinite',
+        'shimmer': 'shimmer 2.5s infinite',
+        'ripple': 'ripple 0.7s ease-out',
+        'circuit-flow': 'circuitFlow 12s linear infinite',
+        'orbit': 'orbit 20s linear infinite',
+        'atom-spin': 'atomSpin 16s linear infinite',
+        'hologram-rotate': 'hologramRotate 20s linear infinite',
+        'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+        'scanline': 'scanline 3s linear infinite',
+        'noise': 'noise 0.3s steps(10) infinite',
       },
+
       keyframes: {
         float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-12px) rotate(1deg)' },
         },
         glowPulse: {
           '0%': { boxShadow: '0 0 20px rgba(255, 0, 85, 0.2), 0 0 40px rgba(0, 102, 255, 0.2)' },
           '100%': { boxShadow: '0 0 35px rgba(255, 0, 85, 0.5), 0 0 60px rgba(0, 102, 255, 0.5)' },
-        }
+        },
+        aurora: {
+          '0%, 100%': { transform: 'translateY(0) scale(1)' },
+          '50%': { transform: 'translateY(-10px) scale(1.05)' },
+        },
+        'gradient-x': {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+        'gradient-y': {
+          '0%, 100%': { backgroundPosition: '50% 0%' },
+          '50%': { backgroundPosition: '50% 100%' },
+        },
+        'gradient-xy': {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        ripple: {
+          '0%': { transform: 'scale(0.95)', opacity: '1' },
+          '50%': { transform: 'scale(1.05)', opacity: '0.7' },
+          '100%': { transform: 'scale(1)', opacity: '0' },
+        },
+        circuitFlow: {
+          '0%': { backgroundPosition: '0% 50%' },
+          '100%': { backgroundPosition: '100% 50%' },
+        },
+        orbit: {
+          '0%': { transform: 'rotate(0deg) scaleX(1) scaleY(1)' },
+          '33%': { transform: 'rotate(120deg) scaleX(1.05) scaleY(0.95)' },
+          '66%': { transform: 'rotate(240deg) scaleX(0.95) scaleY(1.05)' },
+          '100%': { transform: 'rotate(360deg) scaleX(1) scaleY(1)' },
+        },
+        atomSpin: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        hologramRotate: {
+          '0%': { transform: 'rotateX(0deg) rotateY(0deg)' },
+          '100%': { transform: 'rotateX(360deg) rotateY(360deg)' },
+        },
+        pulseGlow: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.5' },
+        },
+        scanline: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100%)' },
+        },
+        noise: {
+          '0%, 100%': { opacity: '0.02' },
+          '10%': { opacity: '0.05' },
+          '20%': { opacity: '0.03' },
+        },
       },
-      borderRadius: {
-        '2xl': '20px',
-        '3xl': '28px',
-      }
+
+      backdropBlur: {
+        xs: '2px',
+      },
+
+      backgroundImage: {
+        'gradient-primary': 'linear-gradient(135deg, #00E5FF 0%, #7C4FFD 50%, #3B82F6 100%)',
+        'gradient-accent': 'linear-gradient(135deg, #00FFD5 0%, #FF2E9A 50%, #FFD166 100%)',
+        'gradient-cyan-purple': 'linear-gradient(135deg, #00E5FF 0%, #7C4FFD 100%)',
+        'gradient-text': 'linear-gradient(90deg, #00E5FF 0%, #7C4FFD 50%, #FF2E9A 100%)',
+      },
+
+      transitionProperty: {
+        'height': 'height',
+        'width': 'width',
+        'spacing': 'margin, padding',
+      },
     },
   },
   plugins: [],
-}
+};

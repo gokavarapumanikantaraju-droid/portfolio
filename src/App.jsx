@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTheme } from './lib/themeContext';
 
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
-import BackgroundCanvas from './components/BackgroundCanvas';
+import GalaxyBackground from './components/GalaxyBackground';
 import Hero from './components/Hero';
 import About from './components/About';
 import ResearchQuantum from './components/ResearchQuantum';
@@ -16,8 +17,11 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SEO from './components/SEO';
+import Cursor from './components/Cursor';
+import CommandPalette from './components/CommandPalette';
 
-// Scroll progress indicator component
+
+
 function ScrollProgress() {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -32,18 +36,19 @@ function ScrollProgress() {
   return (
     <div className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent">
       <div
-        className="h-full bg-gradient-to-r from-crimson to-royal transition-all duration-100"
+        className="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-100"
         style={{ width: `${progress}%` }}
       />
     </div>
   );
 }
 
-export default function App() {
+function AppContent() {
+  const { theme } = useTheme();
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <HelmetProvider>
+    <>
       <SEO />
       <AnimatePresence mode="wait">
         {!loaded && <Preloader key="preloader" onComplete={() => setLoaded(true)} />}
@@ -55,16 +60,9 @@ export default function App() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
-          {/* Scroll Progress Line */}
           <ScrollProgress />
-
-          {/* Ambient Background Canvas */}
-          <BackgroundCanvas />
-
-          {/* Navbar */}
+          <GalaxyBackground />
           <Navbar />
-
-          {/* Main Content */}
           <main>
             <Hero />
             <About />
@@ -76,11 +74,21 @@ export default function App() {
             <Education />
             <Contact />
           </main>
-
-          {/* Footer */}
           <Footer />
+          <Cursor />
+          <CommandPalette />
+
+
         </motion.div>
       )}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <HelmetProvider>
+      <AppContent />
     </HelmetProvider>
   );
 }

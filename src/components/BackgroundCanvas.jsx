@@ -30,7 +30,7 @@ export default function BackgroundCanvas() {
         vx: (Math.random() - 0.5) * 0.4,
         vy: (Math.random() - 0.5) * 0.4,
         radius: Math.random() * 1.5 + 0.8,
-        color: Math.random() > 0.5 ? 'rgba(255, 0, 85, 0.4)' : 'rgba(0, 102, 255, 0.4)'
+        color: Math.random() > 0.5 ? 'rgba(99, 102, 241, 0.3)' : 'rgba(37, 99, 235, 0.3)'
       });
     }
 
@@ -74,9 +74,9 @@ export default function BackgroundCanvas() {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            const alpha = (1 - dist / 130) * 0.15;
-            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
-            ctx.lineWidth = 0.6;
+            const alpha = (1 - dist / 130) * 0.1;
+            ctx.strokeStyle = `rgba(15, 23, 42, ${alpha})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
@@ -97,15 +97,15 @@ export default function BackgroundCanvas() {
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Radial Gradient Glows */}
-      <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-royal/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] bg-crimson/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-10 left-1/3 w-[550px] h-[550px] bg-royal/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-10 left-1/3 w-[550px] h-[550px] bg-cyan-500/4 rounded-full blur-[150px] pointer-events-none" />
       
       {/* Particle Canvas */}
-      <canvas ref={canvasRef} className="block w-full h-full opacity-60" />
+      <canvas ref={canvasRef} className="block w-full h-full opacity-40" />
       
       {/* Grid Overlay */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-30 pointer-events-none" />
+      <div className="absolute inset-0 bg-cyber-grid opacity-10 pointer-events-none" />
     </div>
   );
 }
