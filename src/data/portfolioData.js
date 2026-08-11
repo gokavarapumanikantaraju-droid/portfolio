@@ -8,6 +8,8 @@ export const PORTFOLIO_DATA = {
     phone: "+91 8639666374",
     linkedin: "https://linkedin.com/in/g-manikanta-raju",
     linkedinName: "G.Manikanta raju",
+    github: "https://github.com/gokavarapumanikantaraju-droid",
+    githubName: "gokavarapumanikantaraju-droid",
     location: "Andhra Pradesh, India",
     bio: "Electronics and Communication Engineer specializing in Quantum Circuit Simulation, VLSI Systems, AWS Cloud Infrastructure, and IoT Embedded Technologies. Recognized as 2nd Place Runner-Up in AQVH 2025 for engineering a multi-qubit Quantum State Visualizer with Bloch sphere modeling. Proven industry experience in photovoltaic solar manufacturing quality control and acoustic hardware QA.",
     quickFacts: [

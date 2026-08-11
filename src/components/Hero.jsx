@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, ArrowRight, Download, Cpu, Sparkles, ShieldCheck, Linkedin, Mail, ExternalLink, Bot, Zap } from 'lucide-react';
+import { Award, ArrowRight, Download, Cpu, Sparkles, ShieldCheck, Linkedin, Mail, ExternalLink, Bot, Zap, Github } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Hero() {
@@ -77,6 +77,16 @@ export default function Hero() {
                 title="LinkedIn Profile"
               >
                 <Linkedin className="w-5 h-5" />
+              </a>
+
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+                className="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800/80 border border-cyan-500/30 text-slate-300 hover:text-white transition-all"
+                title="GitHub Profile"
+              >
+                <Github className="w-5 h-5" />
               </a>
             </div>
 

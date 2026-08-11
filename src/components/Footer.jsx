@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linkedin, Mail, Phone, Heart, Cpu, ArrowUp } from 'lucide-react';
+import { Linkedin, Mail, Phone, Heart, Cpu, ArrowUp, Github } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Footer() {
@@ -78,6 +78,15 @@ export default function Footer() {
               >
                 <Linkedin className="w-4 h-4 text-royal" />
                 {personalInfo.linkedinName}
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 text-xs text-gray-400 hover:text-white transition-colors"
+              >
+                <Github className="w-4 h-4 text-royal" />
+                {personalInfo.githubName}
               </a>
             </div>
           </div>

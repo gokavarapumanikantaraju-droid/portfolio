@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MapPin, Linkedin, Phone, Send, CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Phone, Send, CheckCircle2, AlertCircle, X, Github } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Contact() {
@@ -122,6 +122,24 @@ export default function Contact() {
                 <p className="text-xs font-mono text-gray-400 mb-0.5">LINKEDIN</p>
                 <p className="text-sm font-semibold text-white group-hover:text-royal transition-colors">
                   {personalInfo.linkedinName}
+                </p>
+              </div>
+            </a>
+
+            {/* GitHub */}
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 p-5 glass-panel rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all group"
+            >
+              <div className="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/20 group-hover:bg-cyan-500/25 transition-colors">
+                <Github className="w-5 h-5 text-cyan-400" />
+              </div>
+              <div>
+                <p className="text-xs font-mono text-gray-400 mb-0.5">GITHUB</p>
+                <p className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                  {personalInfo.githubName}
                 </p>
               </div>
             </a>
