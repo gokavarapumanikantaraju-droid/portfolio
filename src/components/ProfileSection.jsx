@@ -84,7 +84,7 @@ export default function ProfileSection({ onOpenResume }) {
               alt={personalInfo.fullName}
               className="w-16 h-16 rounded-[10px] object-cover object-top bg-white dark:bg-slate-900"
               onError={(e) => {
-                e.currentTarget.src = '/assets/profile_original.jpg';
+                e.currentTarget.src = `${import.meta.env.BASE_URL || '/'}assets/profile_original.jpg`;
               }}
             />
           </div>

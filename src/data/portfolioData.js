@@ -1,3 +1,5 @@
+const BASE = import.meta.env.BASE_URL || '/';
+
 export const PORTFOLIO_DATA = {
   personalInfo: {
     fullName: "Gokavarapu S V S Manikanta Raju",
@@ -18,8 +20,8 @@ export const PORTFOLIO_DATA = {
       { label: "Key Achievement", value: "AQVH 2025 Semifinal 2nd Place Winner (QUANTUM CHALLENGERS)" },
       { label: "Core Expertise", value: "Quantum Computing, VLSI, AWS, Embedded IoT" }
     ],
-    photoOriginal: "/assets/profile_professional.png",
-    photoUiStyled: "/assets/profile_professional.png"
+    photoOriginal: `${BASE}assets/profile_professional.png`,
+    photoUiStyled: `${BASE}assets/profile_professional.png`
   },
   
   skills: {
@@ -51,7 +53,7 @@ export const PORTFOLIO_DATA = {
       title: "Quantum State Visualizer",
       category: "Quantum Computing & Research",
       tagline: "AQVH 2025 Semifinal 2nd Place (RUNNERS) & Finalist",
-      image: "/assets/quantum_visualizer.jpg",
+      image: `${BASE}assets/quantum_visualizer.jpg`,
       featured: true,
       description: "Developed an interactive Quantum State Visualizer to simulate and render multi-qubit quantum circuits using 3D Bloch sphere vector representations.",
       timeline: "AQVH 2025 Hackathon",
@@ -70,7 +72,7 @@ export const PORTFOLIO_DATA = {
       title: "Smart Blind Stick Using IoT",
       category: "Embedded IoT & Assistive Hardware",
       tagline: "Real-time multi-modal feedback obstacle navigation system",
-      image: "/assets/smart_stick.jpg",
+      image: `${BASE}assets/smart_stick.jpg`,
       featured: true,
       description: "Designed and prototyped an intelligent assistive walking stick for visually impaired individuals, integrating Arduino, ultrasonic sonar, IR sensors, and NAND logic gates.",
       timeline: "Academic Prototyping",
@@ -106,7 +108,7 @@ export const PORTFOLIO_DATA = {
       title: "Programmable Digital Dice System",
       category: "Digital Electronics & Embedded Logic",
       tagline: "Microcontroller-driven random number generator for games",
-      image: "/assets/solar_qa.jpg",
+      image: `${BASE}assets/solar_qa.jpg`,
       featured: false,
       description: "Developed a functional digital dice system for games like Ludo using a pushbutton interface, programmable LED arrays, and electronic logic circuitry.",
       timeline: "Electronics Lab Project",
@@ -165,7 +167,7 @@ export const PORTFOLIO_DATA = {
       credentialId: "ALM-COURSE_4058859",
       details: "Completed the 4-hour IBM SkillsBuild course covering foundational Generative AI concepts (Adobe Learning Manager record).",
       badge: "Generative AI",
-      link: "/certificates/ibm-generative-ai.pdf"
+      link: `${BASE}certificates/ibm-generative-ai.pdf`
     },
     {
       title: "QT-02 Foundations of Quantum Technologies (FDP)",
@@ -174,7 +176,7 @@ export const PORTFOLIO_DATA = {
       credentialId: "MNITJ/APSCHE/FQT/45260/2025",
       details: "Completed 40-hour (3-credit equivalent) Faculty Development Programme with Excellent performance, endorsed by AICTE/UGC.",
       badge: "Quantum Computing",
-      link: "/certificates/qt02-quantum-technologies.pdf"
+      link: `${BASE}certificates/qt02-quantum-technologies.pdf`
     },
     {
       title: "Startup Business Management Program",
@@ -182,7 +184,7 @@ export const PORTFOLIO_DATA = {
       date: "August 2025",
       details: "Completed the Startup Business Management e-learning course and took the Avishkandhra pledge to drive innovation.",
       badge: "Entrepreneurship",
-      link: "/certificates/avishkandhra-startup-management.pdf"
+      link: `${BASE}certificates/avishkandhra-startup-management.pdf`
     },
     {
       title: "Communication Skills",
@@ -191,7 +193,7 @@ export const PORTFOLIO_DATA = {
       credentialId: "91306-28355079-1016",
       details: "Completed training in verbal, non-verbal, effective communication, and overcoming communication barriers.",
       badge: "Soft Skills",
-      link: "/certificates/tcs-ion-communication-skills.pdf"
+      link: `${BASE}certificates/tcs-ion-communication-skills.pdf`
     },
     {
       title: "Full Stack Development Workshop (ECENTRA 2K25)",
@@ -199,7 +201,7 @@ export const PORTFOLIO_DATA = {
       date: "February 2025",
       details: "Participated in the Full Stack Development workshop during the National Level Technical Symposium ECENTRA 2K25.",
       badge: "Software",
-      link: "/certificates/jntugv-fullstack-ecentra-2k25.jpg"
+      link: `${BASE}certificates/jntugv-fullstack-ecentra-2k25.jpg`
     },
     {
       title: "VLSI Design Certification",
@@ -229,7 +231,7 @@ export const PORTFOLIO_DATA = {
       credentialId: "SDC/24-25/AAD/271",
       details: "Completed the Skill Development Program on Android Application Development (Sep 23–28, 2024).",
       badge: "Mobile Dev",
-      link: "/certificates/apssdc-android-dev.pdf"
+      link: `${BASE}certificates/apssdc-android-dev.pdf`
     },
     {
       title: "Buds Manufacturing Quality Certification",

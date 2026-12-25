@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { X, Download, ExternalLink, FileText } from 'lucide-react';
 
 export default function ResumeModal({ isOpen, onClose }) {
+  const resumeUrl = `${import.meta.env.BASE_URL || '/'}resume.pdf`;
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -46,7 +48,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
           <div className="flex items-center gap-2">
             <a
-              href="/resume.pdf"
+              href={resumeUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400 text-xs font-medium transition-colors"
@@ -55,7 +57,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               <span className="hidden sm:inline">Open PDF</span>
             </a>
             <a
-              href="/resume.pdf"
+              href={resumeUrl}
               download="Gokavarapu_Manikanta_Raju_Resume.pdf"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-white text-xs font-semibold shadow-sm transition-all"
             >
@@ -75,7 +77,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         {/* Embedded Official Resume PDF */}
         <div className="flex-1 bg-slate-200 dark:bg-slate-950 min-h-0">
           <iframe
-            src="/resume.pdf"
+            src={resumeUrl}
             title="Gokavarapu S V S Manikanta Raju Resume"
             className="w-full h-full border-0"
           />

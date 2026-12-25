@@ -61,7 +61,7 @@ export default function Sidebar({ onOpenResume }) {
                 alt={personalInfo.fullName}
                 className="w-8 h-8 rounded-full object-cover object-top bg-white dark:bg-slate-900"
                 onError={(e) => {
-                  e.currentTarget.src = '/assets/profile_original.jpg';
+                  e.currentTarget.src = `${import.meta.env.BASE_URL || '/'}assets/profile_original.jpg`;
                 }}
               />
             </div>
@@ -162,7 +162,7 @@ export default function Sidebar({ onOpenResume }) {
                   alt={personalInfo.fullName}
                   className="w-full h-full object-cover object-top"
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/profile_original.jpg';
+                    e.currentTarget.src = `${import.meta.env.BASE_URL || '/'}assets/profile_original.jpg`;
                   }}
                 />
               </div>
