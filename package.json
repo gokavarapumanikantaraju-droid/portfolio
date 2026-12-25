@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy-sync.ps1 -Once",
+    "watch:sync": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy-sync.ps1"
   },
   "dependencies": {
     "aos": "^2.3.4",
