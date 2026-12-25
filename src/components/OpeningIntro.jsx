@@ -53,7 +53,7 @@ export default function OpeningIntro({ onComplete }) {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="relative p-[2.5px] rounded-2xl animate-gradient-border shadow-xl shadow-indigo-500/25 mb-6"
         >
-          <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-[13.5px] bg-[#0B1224] flex items-center justify-center">
+          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-[13.5px] bg-[#0B1224] flex items-center justify-center">
             <span className="font-editorial text-2xl font-semibold tracking-wider text-white">
               MR
             </span>
