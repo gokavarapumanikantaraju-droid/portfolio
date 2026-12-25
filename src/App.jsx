@@ -3,6 +3,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig, motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 
 import SEO from './components/SEO';
+import OpeningIntro from './components/OpeningIntro';
 import Sidebar from './components/Sidebar';
 import ProfileSection from './components/ProfileSection';
 import Education from './components/Education';
@@ -33,10 +34,16 @@ function ScrollProgressBar() {
 
 function AppContent() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
 
   return (
     <div className="relative min-h-screen bg-[#F6F8FC] dark:bg-[#070C18] text-slate-900 dark:text-slate-100 overflow-x-clip">
       <SEO />
+      <AnimatePresence>
+        {showIntro && (
+          <OpeningIntro onComplete={() => setShowIntro(false)} />
+        )}
+      </AnimatePresence>
       <ScrollProgressBar />
 
       {/* Tasteful, soft fixed ambient color wash */}
