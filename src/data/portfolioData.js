@@ -18,8 +18,8 @@ export const PORTFOLIO_DATA = {
       { label: "Key Achievement", value: "AQVH 2025 Semifinal 2nd Place Winner (QUANTUM CHALLENGERS)" },
       { label: "Core Expertise", value: "Quantum Computing, VLSI, AWS, Embedded IoT" }
     ],
-    photoOriginal: "/assets/profile_original.jpg",
-    photoUiStyled: "/assets/profile_ui_styled.jpg"
+    photoOriginal: "/assets/profile_professional.png",
+    photoUiStyled: "/assets/profile_professional.png"
   },
   
   skills: {
@@ -84,6 +84,24 @@ export const PORTFOLIO_DATA = {
       techStack: ["Arduino", "IoT Sensors", "Ultrasonic", "IR Sensors", "NAND Logic Gates", "C Programming", "Haptic Motors"]
     },
     {
+      id: "ecommerce-analytics-dashboard",
+      title: "E-Commerce Sales Data Analytics Dashboard",
+      category: "Data Analytics & Business Intelligence",
+      tagline: "Interactive Power BI KPI & customer segmentation on 50,000+ sales records",
+      featured: false,
+      metric: "50,000+ Records Analyzed",
+      description: "Analyzed 50,000+ e-commerce sales records to identify customer purchasing patterns, sales trends, and revenue insights using Python (Pandas), Excel, and Power BI.",
+      timeline: "Analytics Project",
+      problem: "Raw high-volume e-commerce transaction data contained missing values, duplicates, and unsegmented sales trends that obscured revenue drivers.",
+      solution: "Cleaned and transformed datasets using Python (Pandas) and Excel, then built an interactive Power BI dashboard tracking KPIs, sales trends, product performance, regional analysis, and customer segmentation.",
+      results: [
+        "Cleaned and processed 50,000+ transaction records with zero duplicate inflation",
+        "Delivered interactive Power BI visuals for KPIs, regional splits, and customer segments",
+        "Surfaced insights on top-selling products, seasonal demand, and high-value customers"
+      ],
+      techStack: ["Python", "Pandas", "Excel", "Power BI", "Data Cleaning", "KPI Dashboards"]
+    },
+    {
       id: "digital-dice",
       title: "Programmable Digital Dice System",
       category: "Digital Electronics & Embedded Logic",
@@ -141,6 +159,49 @@ export const PORTFOLIO_DATA = {
       badge: "National Award"
     },
     {
+      title: "Introduction to Generative AI",
+      issuer: "IBM SkillsBuild",
+      date: "February 2026",
+      credentialId: "ALM-COURSE_4058859",
+      details: "Completed the 4-hour IBM SkillsBuild course covering foundational Generative AI concepts (Adobe Learning Manager record).",
+      badge: "Generative AI",
+      link: "/certificates/ibm-generative-ai.pdf"
+    },
+    {
+      title: "QT-02 Foundations of Quantum Technologies (FDP)",
+      issuer: "E&ICT Academy, MNIT Jaipur & APSCHE (MeitY / TCS)",
+      date: "Sep – Oct 2025",
+      credentialId: "MNITJ/APSCHE/FQT/45260/2025",
+      details: "Completed 40-hour (3-credit equivalent) Faculty Development Programme with Excellent performance, endorsed by AICTE/UGC.",
+      badge: "Quantum Computing",
+      link: "/certificates/qt02-quantum-technologies.pdf"
+    },
+    {
+      title: "Startup Business Management Program",
+      issuer: "AP Innovation Society & RTIH (Avishkandhra)",
+      date: "August 2025",
+      details: "Completed the Startup Business Management e-learning course and took the Avishkandhra pledge to drive innovation.",
+      badge: "Entrepreneurship",
+      link: "/certificates/avishkandhra-startup-management.pdf"
+    },
+    {
+      title: "Communication Skills",
+      issuer: "TCS iON (Tata Consultancy Services)",
+      date: "May 2025",
+      credentialId: "91306-28355079-1016",
+      details: "Completed training in verbal, non-verbal, effective communication, and overcoming communication barriers.",
+      badge: "Soft Skills",
+      link: "/certificates/tcs-ion-communication-skills.pdf"
+    },
+    {
+      title: "Full Stack Development Workshop (ECENTRA 2K25)",
+      issuer: "JNTU-GV College of Engineering Vizianagaram (IEEE)",
+      date: "February 2025",
+      details: "Participated in the Full Stack Development workshop during the National Level Technical Symposium ECENTRA 2K25.",
+      badge: "Software",
+      link: "/certificates/jntugv-fullstack-ecentra-2k25.jpg"
+    },
+    {
       title: "VLSI Design Certification",
       issuer: "JNTUK Vizianagaram",
       date: "February 2025",
@@ -155,11 +216,20 @@ export const PORTFOLIO_DATA = {
       badge: "Software"
     },
     {
+      title: "VLSI Summer Internship",
+      issuer: "CSC India (Government Certification)",
+      date: "Internship",
+      details: "Government-certified VLSI Summer Internship completed through CSC India.",
+      badge: "VLSI / Hardware"
+    },
+    {
       title: "Android Application Development",
-      issuer: "APSSDC",
+      issuer: "APSSDC (Govt. of Andhra Pradesh)",
       date: "September 2024",
-      details: "Certified in native mobile application design and Android development frameworks.",
-      badge: "Mobile Dev"
+      credentialId: "SDC/24-25/AAD/271",
+      details: "Completed the Skill Development Program on Android Application Development (Sep 23–28, 2024).",
+      badge: "Mobile Dev",
+      link: "/certificates/apssdc-android-dev.pdf"
     },
     {
       title: "Buds Manufacturing Quality Certification",
@@ -185,6 +255,14 @@ export const PORTFOLIO_DATA = {
       period: "June 2021 – May 2024",
       score: "76.57%",
       details: "Graduated with 76.57% score. Specialized in basic electronics, microcontroller programming, circuit analysis, and digital logic."
+    }
+  ],
+
+  publications: [
+    {
+      title: "Quantum State Visualizer: An Interactive Tool for Multi-Qubit System Analysis Using Partial Trace and Bloch Sphere Representation",
+      description: "Developed a research paper on multi-qubit quantum state analysis using partial trace computation and interactive 3D Bloch sphere visualization.",
+      tag: "Research Paper"
     }
   ],
 

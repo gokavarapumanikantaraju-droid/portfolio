@@ -5,7 +5,7 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 export default function SEO() {
   const { personalInfo } = PORTFOLIO_DATA;
   const siteUrl = 'https://manikantaraju.dev';
-  const pageTitle = `${personalInfo.fullName} | Electronics & Quantum Hardware Engineer`;
+  const pageTitle = `${personalInfo.fullName} — Graduate ECE Portfolio`;
   const metaDescription = `${personalInfo.fullName} - Electronics & Communication Engineer specializing in Quantum Computing, VLSI Design, AWS Cloud, and IoT Embedded Systems. AQVH 2025 Runner Up.`;
 
   const structuredDataPerson = {

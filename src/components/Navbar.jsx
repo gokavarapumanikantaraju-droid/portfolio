@@ -1,23 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Award, Cpu, Code, User, Briefcase, Mail } from 'lucide-react';
+import { Menu, X, Award, Cpu, Code, User, Briefcase, Mail, GraduationCap, Home, Sun, Moon, Download } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useTheme } from '../lib/themeContext';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
+      if (window.scrollY > 20) {
         setScrolled(true);
       } else {
         setScrolled(false);
       }
 
       // Active section calculation
-      const sections = ['hero', 'about', 'research', 'projects', 'experience', 'skills', 'achievements', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'education', 'certifications', 'achievements', 'contact'];
+      const scrollPosition = window.scrollY + 120;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -37,12 +39,14 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
+    { name: 'Home', href: '#hero', icon: Home },
     { name: 'About', href: '#about', icon: User },
-    { name: 'Research', href: '#research', icon: Cpu },
-    { name: 'Projects', href: '#projects', icon: Code },
-    { name: 'Experience', href: '#experience', icon: Briefcase },
     { name: 'Skills', href: '#skills', icon: Cpu },
-    { name: 'Awards', href: '#achievements', icon: Award },
+    { name: 'Experience', href: '#experience', icon: Briefcase },
+    { name: 'Projects', href: '#projects', icon: Code },
+    { name: 'Education', href: '#education', icon: GraduationCap },
+    { name: 'Certifications', href: '#certifications', icon: Award },
+    { name: 'Achievements', href: '#achievements', icon: Award },
     { name: 'Contact', href: '#contact', icon: Mail },
   ];
 
@@ -50,43 +54,51 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'py-3 bg-[#050505]/80 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/50'
-          : 'py-6 bg-transparent'
+          ? 'py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm'
+          : 'py-5 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
         <a
           href="#hero"
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-2.5 group focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-crimson to-royal p-[1px] shadow-lg shadow-crimson/20 group-hover:shadow-crimson/40 transition-all">
-            <div className="w-full h-full bg-[#0D0D11] rounded-[11px] flex items-center justify-center font-mono text-sm font-bold text-white group-hover:text-crimson transition-colors">
-              MR
-            </div>
+          {/* Custom ECE Tech Icon */}
+          <div className="relative w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-650 flex items-center justify-center shadow-md shadow-blue-500/10 group-hover:scale-105 transition-all duration-300">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 text-white" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <path d="M9 9h6v6H9z" />
+              <path d="M9 1v3" />
+              <path d="M15 1v3" />
+              <path d="M9 20v3" />
+              <path d="M15 20v3" />
+              <path d="M20 9h3" />
+              <path d="M20 15h3" />
+              <path d="M1 9h3" />
+              <path d="M1 15h3" />
+            </svg>
+            <div className="absolute inset-0 rounded-lg bg-blue-400/20 blur opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold tracking-tight text-gray-100 group-hover:text-white transition-colors">
-              MANIKANTA RAJU
-            </span>
-            <span className="text-[10px] font-mono text-gray-400 tracking-wider">
-              ECE • QUANTUM H/W
-            </span>
-          </div>
+
+          {/* Typography Name */}
+          <span className="text-sm font-black tracking-widest text-slate-900 dark:text-white uppercase font-grotesk group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+            MANIKANTA <span className="text-blue-600 dark:text-blue-400">RAJU</span>
+          </span>
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] p-1.5 rounded-full border border-white/10 backdrop-blur-md">
+        <nav className="hidden xl:flex items-center gap-1 bg-slate-100/60 dark:bg-white/[0.03] p-1 rounded-full border border-slate-200/60 dark:border-white/10 backdrop-blur-md">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 ${
                   isActive
-                    ? 'bg-gradient-to-r from-crimson to-royal text-white shadow-md shadow-crimson/20'
-                    : 'text-gray-300 hover:text-white hover:bg-white/5'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200/40 dark:hover:bg-white/5'
                 }`}
               >
                 {link.name}
@@ -95,44 +107,65 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden md:flex items-center gap-3">
-          <a
-            href="#contact"
-            className="relative group px-5 py-2 rounded-full text-xs font-semibold text-white overflow-hidden transition-all duration-300"
+        {/* Right Actions: Theme Toggle & CTA */}
+        <div className="hidden xl:flex items-center gap-4">
+          {/* Light/Dark Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500 transition-all shadow-sm"
+            aria-label="Toggle Theme"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-crimson via-royal to-crimson bg-[length:200%_auto] animate-glow-pulse group-hover:opacity-90" />
-            <div className="absolute inset-[1px] bg-[#050505] rounded-full transition-all group-hover:bg-opacity-80" />
-            <span className="relative z-10 flex items-center gap-2">
-              <Mail className="w-3.5 h-3.5 text-crimson group-hover:text-white transition-colors" />
-              Get In Touch
-            </span>
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <a
+            href="/resume.pdf"
+            download
+            className="px-5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Resume
           </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white focus:outline-none"
-          aria-label="Toggle Navigation Menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Action Controls (Hamburger & Theme Toggle) */}
+        <div className="xl:hidden flex items-center gap-3">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-850 text-slate-600 dark:text-slate-300 transition-all"
+            aria-label="Toggle Theme"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white focus:outline-none"
+            aria-label="Toggle Navigation Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0D0D11]/95 backdrop-blur-2xl border-b border-white/10 px-4 pt-4 pb-6 mt-3 space-y-2 animate-fadeIn">
+        <div className="xl:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-b border-slate-200 dark:border-white/10 px-4 pt-4 pb-6 mt-3 space-y-2">
           {navLinks.map((link) => {
             const Icon = link.icon;
+            const isActive = activeSection === link.href.substring(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all"
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  isActive
+                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/5'
+                }`}
               >
-                <Icon className="w-4 h-4 text-crimson" />
+                <Icon className="w-4 h-4" />
                 {link.name}
               </a>
             );
@@ -141,7 +174,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-royal text-white shadow-lg"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm hover:bg-blue-700 transition-all"
             >
               <Mail className="w-4 h-4" />
               Get In Touch
