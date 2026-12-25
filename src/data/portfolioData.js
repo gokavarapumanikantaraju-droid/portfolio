@@ -269,7 +269,7 @@ export const PORTFOLIO_DATA = {
   ],
 
   startup: {
-    name: "Health & Nutrition Venture",
+    name: "Diet Box & Juice Bar",
     role: "Founder & Operations Lead",
     tagline: "Nutritious meal boxes & freshly cold-pressed juices startup",
     description: "Founded and managed an innovative health-focused entrepreneurial venture delivering fresh, nutritious meal boxes and cold-pressed juices to health-conscious consumers.",

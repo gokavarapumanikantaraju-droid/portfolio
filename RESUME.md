@@ -41,7 +41,7 @@ Results-driven **Electronics & Communication Engineer** specializing in **Quantu
 - Operated industrial machinery for silicon cell interconnection, thermal lamination, and module assembly in compliance with clean energy standards.
 - Logged daily defect metrics and ensured adherence to ISO quality assurance frameworks.
 
-### **Founder & Operations Lead** | *Health & Nutrition Venture*
+### **Founder & Operations Lead** | *Diet Box & Juice Bar*
 *Entrepreneurial Venture*
 - Founded and managed an innovative health startup focused on nutritious meal boxes and freshly cold-pressed juices.
 - Oversaw end-to-end product formulation, supply chain logistics, quality standards, and digital growth marketing.
